@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revista · 20 versículos para fortalecer el espíritu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f2ebe1;
+      font-family: 'Merriweather', serif;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .revista-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      background-color: #fdf9f2;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(200, 180, 160, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(180, 150, 120, 0.05) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(180, 150, 120, 0.015) 0px, rgba(180, 150, 120, 0.015) 2px, transparent 2px, transparent 8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 0 1px #d6caba;
+      border-radius: 16px;
+      padding: 2.5rem 2.5rem 2.8rem;
+      position: relative;
+    }
+    .revista-wrapper::before {
+      content: "✝";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: #b59b7e;
+      background: #fdf9f2;
+      padding: 0 1rem;
+      font-weight: 300;
+    }
+    .revista-wrapper::after {
+      content: "✦ ✦ ✦";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      color: #b59b7e;
+      background: #fdf9f2;
+      padding: 0 1.2rem;
+    }
+    /* header */
+    .header-revista {
+      text-align: center;
+      border-bottom: 2px solid #dacfc0;
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+    .header-revista h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      color: #3f3223;
+      letter-spacing: -0.5px;
+    }
+    .header-revista h1 span {
+      display: inline-block;
+      background: #e3d6c4;
+      padding: 0 1.2rem;
+      border-radius: 40px;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #3f3223;
+      margin-top: 0.3rem;
+    }
+    .header-revista .subtitulo {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #7f6b56;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+    /* introducción */
+    .intro {
+      background: #f3ede4;
+      padding: 1.5rem 2rem;
+      border-radius: 40px 4px 40px 4px;
+      margin-bottom: 2.2rem;
+      border-left: 6px solid #b59b7e;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #3a2f24;
+    }
+    .intro strong {
+      color: #5d4530;
+    }
+    .intro .ref {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #7a624a;
+      text-align: right;
+    }
+    /* grid de versículos */
+    .grid-versiculos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .versiculo-card {
+      background: rgba(255, 250, 240, 0.6);
+      padding: 1.2rem 1.5rem 1.2rem 1.5rem;
+      border-radius: 16px 4px 16px 4px;
+      border: 1px solid #e3d6c4;
+      box-shadow: 0 2px 6px rgba(100, 80, 60, 0.04);
+      transition: all 0.1s ease;
+    }
+    .versiculo-card .numero {
+      display: inline-block;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      background: #b59b7e;
+      padding: 0.15rem 0.8rem;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+    .versiculo-card .titulo-versiculo {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #5d4530;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.3px;
+    }
+    .versiculo-card .cita {
+      font-family: 'Merriweather', serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #2f261c;
+      margin: 0.4rem 0 0.3rem;
+      font-style: italic;
+      padding-left: 0.2rem;
+      border-left: 3px solid #dacfc0;
+      padding-left: 0.8rem;
+    }
+    .versiculo-card .ref-cita {
+      display: block;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #7a624a;
+      text-align: right;
+      margin-top: 0.3rem;
+      font-style: normal;
+    }
+    .versiculo-card .comentario {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #4d3e2e;
+      margin-top: 0.5rem;
+      padding-top: 0.4rem;
+      border-top: 1px dashed #dacfc0;
+    }
+    /* meditación final */
+    .cierre {
+      background: #ede5d9;
+      padding: 1.8rem 2.2rem;
+      border-radius: 30px 4px 30px 4px;
+      margin: 1.8rem 0 1.5rem;
+      border: 1px solid #d4c4b0;
+    }
+    .cierre h3 {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #3f3223;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .cierre p {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #3a2f24;
+      margin-bottom: 0.6rem;
+    }
+    .cierre .ref-final {
+      font-weight: 700;
+      color: #5d4530;
+      text-align: right;
+      margin-top: 0.8rem;
+    }
+    .firma {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+      border-top: 1px solid #dacfc0;
+      padding-top: 1.2rem;
+      font-family: 'Open Sans', sans-serif;
+      color: #4d3e2e;
+    }
+    .firma .nombre {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #3f3223;
+    }
+    .firma .cargo {
+      font-size: 0.9rem;
+      background: #dacfc0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: #2f261c;
+    }
+
+    @media (max-width: 800px) {
+      .revista-wrapper { padding: 1.5rem 1.2rem; }
+      .grid-versiculos { grid-template-columns: 1fr; gap: 1rem; }
+      .header-revista h1 { font-size: 2.2rem; }
+    }
+    @media (max-width: 500px) {
+      .revista-wrapper { padding: 1rem 0.8rem; }
+      .intro { padding: 1rem; }
+      .cierre { padding: 1.2rem; }
+      .versiculo-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="revista-wrapper">
+
+  <!-- Encabezado -->
+  <header class="header-revista">
+    <h1>🕊️ 20 versículos bíblicos <br><span>para fortalecer el espíritu</span></h1>
+    <div class="subtitulo">Confianza · fortaleza · esperanza en la Palabra</div>
+  </header>
+
+  <!-- Introducción -->
+  <div class="intro">
+    <p>A veces la vida nos da golpes que parecen ser demasiado fuertes para nosotros. ¡Qué bueno saber que contamos con la fuerza que Dios concede a todos los que le aman!</p>
+    <p>Los hijos de Dios no estamos solos ante ninguna circunstancia. <strong>Deuteronomio 31:8</strong> dice: <em>“El Señor mismo marchará al frente de ti y estará contigo; nunca te dejará ni te abandonará. No temas ni te desanimes”</em>.</p>
+    <p>El Señor nos acompaña y va delante de nosotros. Él es nuestra fortaleza en todo momento y podemos confiar en él. Veamos algunos versículos en los que encontramos fuerza para enfrentar los momentos de dificultad.</p>
+  </div>
+
+  <!-- Grid de 20 versículos -->
+  <div class="grid-versiculos">
+
+    <!-- 1 -->
+    <div class="versiculo-card">
+      <span class="numero">1</span>
+      <div class="titulo-versiculo">Dios nos sostiene</div>
+      <div class="cita">“No temas, porque yo estoy contigo; no te angusties, porque yo soy tu Dios. Te fortaleceré y te ayudaré; te sostendré con mi diestra victoriosa.”</div>
+      <span class="ref-cita">Isaías 41:10</span>
+      <div class="comentario">No debemos temer ni angustiarnos. Dios está con nosotros en medio de cualquier situación y nos sostiene con su diestra victoriosa. Sabemos que él ya ganó la batalla, nuestras vidas le pertenecen eternamente.</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="versiculo-card">
+      <span class="numero">2</span>
+      <div class="titulo-versiculo">Contamos con la ayuda de Dios</div>
+      <div class="cita">“El Señor es mi fuerza y mi escudo; mi corazón en él confía; de él recibo ayuda. Mi corazón salta de alegría, y con cánticos le daré gracias.”</div>
+      <span class="ref-cita">Salmo 28:7</span>
+      <div class="comentario">Dios nos concede la fuerza que necesitamos en medio de nuestras dificultades y pruebas. Él pone escudo protector a nuestro alrededor, podemos confiar que su ayuda y su defensa llegarán en el momento preciso.</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="versiculo-card">
+      <span class="numero">3</span>
+      <div class="titulo-versiculo">Su poder se perfecciona en la debilidad</div>
+      <div class="cita">“Pero él me dijo: «Te basta con mi gracia, pues mi poder se perfecciona en la debilidad». Por lo tanto, gustosamente haré más bien alarde de mis debilidades, para que permanezca sobre mí el poder de Cristo.”</div>
+      <span class="ref-cita">2 Corintios 12:9-10</span>
+      <div class="comentario">Pablo aprendió a regocijarse en debilidades, insultos y persecuciones. Al igual que él, contamos con el poder sustentador de Dios que renueva nuestras fuerzas y nos ayuda a continuar firmes.</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="versiculo-card">
+      <span class="numero">4</span>
+      <div class="titulo-versiculo">Nuestra herencia eterna</div>
+      <div class="cita">“Podrán desfallecer mi cuerpo y mi espíritu, pero Dios fortalece mi corazón; él es mi herencia eterna.”</div>
+      <span class="ref-cita">Salmo 73:26</span>
+      <div class="comentario">Si nos enfocamos en nosotros mismos, desfalleceremos. Recibimos fortaleza cuando ponemos nuestra mirada en Dios, en su poder y en la herencia de vida eterna como hijos suyos.</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="versiculo-card">
+      <span class="numero">5</span>
+      <div class="titulo-versiculo">Dios no se cansa</div>
+      <div class="cita">“El Señor es el Dios eterno, creador de los confines de la tierra. No se cansa ni se fatiga, y su inteligencia es insondable. Él fortalece al cansado y acrecienta las fuerzas del débil.”</div>
+      <span class="ref-cita">Isaías 40:28-29</span>
+      <div class="comentario">A veces nos cuesta entender la grandeza de Dios. Él obra a favor de sus hijos sin descanso. Podemos acudir a él en cualquier momento para que nos conceda nuevas fuerzas en el trajín diario.</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="versiculo-card">
+      <span class="numero">6</span>
+      <div class="titulo-versiculo">El gozo del Señor es nuestra fortaleza</div>
+      <div class="cita">“No estén tristes, pues el gozo del Señor es nuestra fortaleza.”</div>
+      <span class="ref-cita">Nehemías 8:10b</span>
+      <div class="comentario">El gozo del Señor no es una alegría pasajera. Es una certeza llena de paz y confianza que nos impulsa a seguir adelante confiando en que él obrará a nuestro favor.</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="versiculo-card">
+      <span class="numero">7</span>
+      <div class="titulo-versiculo">Refugiarse en el Señor</div>
+      <div class="cita">“¡Refúgiense en el Señor y en su fuerza, busquen siempre su presencia!”</div>
+      <span class="ref-cita">1 Crónicas 16:11</span>
+      <div class="comentario">Nuestras luchas no deben paralizarnos. Debemos buscar activamente la presencia de Dios porque es ahí donde encontramos las nuevas fuerzas que necesitamos. Él es nuestro refugio.</div>
+    </div>
+
+    <!-- 8 -->
+    <div class="versiculo-card">
+      <span class="numero">8</span>
+      <div class="titulo-versiculo">Dios es más grande que las circunstancias</div>
+      <div class="cita">“Dios es nuestro amparo y nuestra fortaleza, nuestra ayuda segura en momentos de angustia. Por eso, no temeremos aunque se desmorone la tierra y las montañas se hundan en el fondo del mar.”</div>
+      <span class="ref-cita">Salmo 46:1-2</span>
+      <div class="comentario">Nos agobiamos al fijar los ojos en las circunstancias. Si nos enfocamos en la grandeza de Dios, experimentamos paz, pues sabemos que él tiene el control de todo.</div>
+    </div>
+
+    <!-- 9 -->
+    <div class="versiculo-card">
+      <span class="numero">9</span>
+      <div class="titulo-versiculo">El Señor es fiel</div>
+      <div class="cita">“Pero el Señor es fiel, y él los fortalecerá y los protegerá del maligno.”</div>
+      <span class="ref-cita">2 Tesalonicenses 3:3</span>
+      <div class="comentario">Los demás nos pueden fallar, pero Dios nunca nos fallará. Cuando acudimos a él, nos concede la dosis de fortaleza y protección que necesitamos para avanzar y vencer en su nombre.</div>
+    </div>
+
+    <!-- 10 -->
+    <div class="versiculo-card">
+      <span class="numero">10</span>
+      <div class="titulo-versiculo">El Señor es mi roca</div>
+      <div class="cita">“El Señor es mi roca, mi amparo, mi libertador; es mi Dios, el peñasco en que me refugio.”</div>
+      <span class="ref-cita">2 Samuel 22:2</span>
+      <div class="comentario">Como David, puedes fortalecer tu fe al recordar la obra de Dios en tu vida a lo largo de los años. Él es tu roca y en él te puedes refugiar con toda confianza.</div>
+    </div>
+
+    <!-- 11 -->
+    <div class="versiculo-card">
+      <span class="numero">11</span>
+      <div class="titulo-versiculo">Confiar y no temer</div>
+      <div class="cita">“¡Dios es mi salvación! Confiaré en él y no temeré. El Señor es mi fuerza, el Señor es mi canción; ¡él es mi salvación!”</div>
+      <span class="ref-cita">Isaías 12:2</span>
+      <div class="comentario">La confianza en Dios te ayudará a vencer el temor. Saber que nuestra fuerza se encuentra en él trae paz y un cántico al corazón. Dios cuida siempre de los suyos.</div>
+    </div>
+
+    <!-- 12 -->
+    <div class="versiculo-card">
+      <span class="numero">12</span>
+      <div class="titulo-versiculo">Aguardar con paciencia</div>
+      <div class="cita">“Así también ustedes, manténganse firmes y aguarden con paciencia la venida del Señor, que ya se acerca.”</div>
+      <span class="ref-cita">Santiago 5:8</span>
+      <div class="comentario">Los sufrimientos de hoy no son eternos. ¡Jesús volverá! Y nuestra ida con él marcará el comienzo de una eternidad sin dolor, sin lágrimas, sin sufrimiento.</div>
+    </div>
+
+    <!-- 13 -->
+    <div class="versiculo-card">
+      <span class="numero">13</span>
+      <div class="titulo-versiculo">Baluarte seguro</div>
+      <div class="cita">“El temor del Señor es un baluarte seguro que sirve de refugio a los hijos.”</div>
+      <span class="ref-cita">Proverbios 14:26</span>
+      <div class="comentario">El temor reverencial del Señor nos ayuda a reconocer sus atributos. Su amor, su poder y todo lo que él es, obra a favor de sus hijos. En él tenemos amparo por siempre.</div>
+    </div>
+
+    <!-- 14 -->
+    <div class="versiculo-card">
+      <span class="numero">14</span>
+      <div class="titulo-versiculo">Jamás abandonas a los que te buscan</div>
+      <div class="cita">“En ti confían los que conocen tu nombre, porque tú, Señor, jamás abandonas a los que te buscan.”</div>
+      <span class="ref-cita">Salmo 9:10</span>
+      <div class="comentario">Proverbios 18:10 dice: «Torre inexpugnable es el nombre del Señor». Hay mucha fortaleza al recordar que servimos al gran YO SOY. ¡Y nunca nos abandonará!</div>
+    </div>
+
+    <!-- 15 -->
+    <div class="versiculo-card">
+      <span class="numero">15</span>
+      <div class="titulo-versiculo">Libres del temor</div>
+      <div class="cita">“El Señor es mi luz y mi salvación; ¿a quién temeré? El Señor es el baluarte de mi vida; ¿quién podrá amedrentarme?”</div>
+      <span class="ref-cita">Salmo 27:1</span>
+      <div class="comentario">No olvidemos que contamos con la compañía de Dios y la salvación que él nos concede. El que está en nosotros es mayor que el que está en el mundo (1 Juan 4:4). ¡Continuemos libres del temor!</div>
+    </div>
+
+    <!-- 16 -->
+    <div class="versiculo-card">
+      <span class="numero">16</span>
+      <div class="titulo-versiculo">Buena dirección</div>
+      <div class="cita">“Guíame, pues eres mi roca y mi fortaleza, dirígeme por amor a tu nombre.”</div>
+      <span class="ref-cita">Salmo 31:3</span>
+      <div class="comentario">Si el Señor es nuestro guía, llegaremos a puerto seguro. Podemos pasar por tormentas, pero si nos dejamos guiar por él, todo obrará para nuestro bien.</div>
+    </div>
+
+    <!-- 17 -->
+    <div class="versiculo-card">
+      <span class="numero">17</span>
+      <div class="titulo-versiculo">Antídoto contra el mal</div>
+      <div class="cita">“La salvación de los justos viene del Señor; él es su fortaleza en tiempos de angustia. El Señor los ayuda y los libra; los libra de los malvados y los salva, porque en él ponen su confianza.”</div>
+      <span class="ref-cita">Salmo 37:39-40</span>
+      <div class="comentario">Dios ayuda y libra a los que ponen su fe y su confianza en él. En los tiempos de angustia, él es la fortaleza de cada uno. ¡El mal no los vencerá!</div>
+    </div>
+
+    <!-- 18 -->
+    <div class="versiculo-card">
+      <span class="numero">18</span>
+      <div class="titulo-versiculo">Nada es imposible para Dios</div>
+      <div class="cita">“¡Ah, Señor mi Dios! Tú, con tu gran fuerza y tu brazo poderoso, has hecho los cielos y la tierra. Para ti no hay nada imposible.”</div>
+      <span class="ref-cita">Jeremías 32:17</span>
+      <div class="comentario">Servimos al Dios todopoderoso, Creador de los cielos y de la tierra. Él tiene el poder para ayudarnos y librarnos de todo mal. No dudemos de su fuerza ni de su poder.</div>
+    </div>
+
+    <!-- 19 -->
+    <div class="versiculo-card">
+      <span class="numero">19</span>
+      <div class="titulo-versiculo">Su presencia nos fortalece</div>
+      <div class="cita">“¡Refúgiense en el Señor y en su fuerza, busquen siempre su presencia!”</div>
+      <span class="ref-cita">1 Crónicas 16:11</span>
+      <div class="comentario">La presencia del Señor nos renueva completamente. Si necesitamos fortaleza, nuestra prioridad debe ser pasar tiempo con nuestro amado Señor y Salvador. ¡Acudamos al Señor!</div>
+    </div>
+
+    <!-- 20 -->
+    <div class="versiculo-card">
+      <span class="numero">20</span>
+      <div class="titulo-versiculo">Todo lo puedo en Cristo</div>
+      <div class="cita">“Todo lo puedo en Cristo que me fortalece.”</div>
+      <span class="ref-cita">Filipenses 4:13</span>
+      <div class="comentario">Los hijos de Dios podemos avanzar en cualquier situación porque nuestra fortaleza viene de él. Como Pablo, podemos vivir en plena confianza de que Dios nos concederá la fuerza necesaria para cumplir su obra.</div>
+    </div>
+
+  </div>
+
+  <!-- Reflexión final -->
+  <div class="cierre">
+    <h3>🕊️ Cuerpo, alma y espíritu: fortaleza integral</h3>
+    <p>Estos 20 versículos nos recuerdan que nuestra fortaleza no proviene de nosotros mismos, sino del Señor. Él nos sostiene, nos guía y nos renueva en lo más profundo de nuestro ser. Confiemos en su promesa: <strong>“Nunca te dejaré ni te abandonaré”</strong> (Hebreos 13:5).</p>
+    <p>Que cada palabra de la Escritura sea un baluarte en tu vida, y que el gozo del Señor sea tu fuerza permanente. <em>¡Gloria sea a él por siempre!</em></p>
+    <div class="ref-final">✝️ “Todo lo puedo en Cristo que me fortalece” — Filipenses 4:13</div>
+  </div>
+
+  <!-- Firma -->
+  <div class="firma">
+    <span class="nombre">✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</span>
+    <span class="cargo">🫶🏿 Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 👑</span>
+  </div>
+
+</div>
+</body>
+</html>
